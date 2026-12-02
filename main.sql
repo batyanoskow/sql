@@ -67,6 +67,27 @@ BEGIN
     SET MESSAGE_TEXT = 'Видалення записів із таблиці genres заборонено';
 END //
 
+
+CREATE TRIGGER trg_movies_before_insert_no_double_zero
+BEFORE INSERT ON movies
+FOR EACH ROW
+BEGIN
+    IF NEW.release_year MOD 100 = 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Рік випуску не може закінчуватися двома нулями';
+    END IF;
+END //
+
+CREATE TRIGGER trg_movies_before_update_no_double_zero
+BEFORE UPDATE ON movies
+FOR EACH ROW
+BEGIN
+    IF NEW.release_year MOD 100 = 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Рік випуску не може закінчуватися двома нулями';
+    END IF;
+END //
+
 CREATE PROCEDURE sp_insert_genre(IN p_name VARCHAR(50))
 BEGIN
     INSERT INTO genres (name) VALUES (p_name);
