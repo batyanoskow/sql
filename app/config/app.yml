@@ -1,0 +1,7 @@
+server:
+  host: 127.0.0.1
+  port: 5000
+  debug: true
+
+database:
+  uri: mysql+pymysql://root:1234@127.0.0.1:3306/imdb?charset=utf8mb4
